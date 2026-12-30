@@ -141,10 +141,18 @@ Stop for human intervention only when credentials or account authorization are r
 
 ## Communication
 
-Use English for code, public documentation, README content, CLI output, schemas, test names, and hackathon materials.
+Communiquer exclusivement en français avec l’utilisateur, y compris lors des reprises, diagnostics, demandes d’autorisation, audits et bilans. Annoncer brièvement chaque groupe d’exécutions importantes et son objectif, puis expliquer les résultats, difficultés et corrections. Conserver les commandes, paramètres et extraits techniques originaux utiles.
 
-Maintain a concise French summary under `docs/fr/`.
+Présenter régulièrement un tableau de progression fondé sur les vérifications réelles. Utiliser des diagrammes Mermaid et des illustrations techniques lorsque cela facilite la compréhension.
 
-All user-visible communication must be exclusively in French, including progress updates, explanations, authorization requests, error diagnostics, phase summaries, and final reports. Continue to use English for source code, file/class/function/variable names, QEDRA commands and product output, tests, JSON schemas, commit messages, the README and public documentation, and jury-facing deliverables.
+- 🟢 Terminé et vérifié
+- 🔵 En cours
+- 🟠 Difficulté ou avertissement
+- 🔴 Échec ou blocage
+- ⚪ En attente
+
+Tenir PROGRESS.md en français à chaque étape significative. Indiquer le travail réalisé, les tâches restantes, les tests et leurs résultats, les blocages et la prochaine action exécutable. À la reprise, lire ce fichier et continuer sur la branche dédiée. Rétablir la CI et valider les tests existants avant tout ajout fonctionnel. Ne jamais fusionner dans main sans autorisation explicite.
+
+Maintenir la documentation publique en anglais et en français avec des versions complètes de qualité équivalente. Conserver le code, les commandes, les schémas, les tests, les sorties du produit et les messages de commit en anglais.
 
 At completion, report what was built, what was executed and verified, exact installation and demo commands, remaining limitations, important files, final commit SHA, and readiness against each hackathon criterion.
