@@ -104,3 +104,5 @@ La CI par défaut n’utilise aucun secret OpenAI. Un job live existe uniquement
 - Une revue humaine demeure obligatoire avant toute intégration d’une réparation.
 
 Pour les détails techniques, consulter le [README principal](../../README.md), l’[architecture](../architecture.md), le [script de démonstration](../demo-script.md), les [instructions de test](../testing-instructions.md), la [collaboration Codex](../codex-collaboration.md) et le [modèle de menace](../threat-model.md).
+
+[Validation dans un espace Cloud Linux](cloud-validation.md)

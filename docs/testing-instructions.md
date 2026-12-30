@@ -264,3 +264,5 @@ Use this order:
 Authentication absence blocks only `repair --live`. It must not block unit, integration, adversarial, e2e, build, record/replay, demo, dashboard, or passport verification.
 
 The CLI E2E harness sets `QEDRA_DISABLE_ENV_FILE_AUTH=1` so a developer's ignored `.env.local` cannot activate live repair or make credential assertions non-deterministic. This test-only switch disables env-file lookup; an explicitly injected `OPENAI_API_KEY` is still detected for sentinel coverage. Normal CLI execution continues to inspect `.env.local` and `.env`.
+
+[Linux cloud validation](cloud-validation.md)
