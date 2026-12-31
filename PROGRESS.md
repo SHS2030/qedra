@@ -35,3 +35,7 @@ Comparer les rubriques de README.md et docs/fr/README.fr.md. Poursuivre l’audi
 ## Communauté et candidature
 
 🟢 Guides communautaires, modèles GitHub et liens locaux vérifiés. Voir docs/oss/application.fr.md pour les critères du formulaire officiel et les preuves manquantes. 🟠 0.1.1-rc.1 est une proposition dans CHANGELOG.md. Aucune soumission ni publication officielle. Prochaine action, valider les TP sur données fictives.
+
+## Archive de preuves
+
+🟢 La CI de 17cd442 a réussi (exécution 52867301793). Le contrôle des chemins de l’archive couvre 10 références sur 10 après ajout de constitutions/qedra.yaml. Vérifier la prochaine exécution avec le filtre event=push du connecteur SHS2030.
