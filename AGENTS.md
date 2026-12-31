@@ -85,6 +85,8 @@ Names may change only if the replacement materially improves usability.
 
 ## Git discipline
 
+Read MISSION.md and PROGRESS.md before resuming. Use only the SHS2030 GitHub connector for SHS2030/qedra on maintenance/ci-recovery. Preserve other accounts and global settings. Never merge to main or publish an official release without explicit approval.
+
 - Work on the current feature branch, not directly on `main`.
 - Create small, meaningful commits at coherent milestones.
 - Never rewrite published history.

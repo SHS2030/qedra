@@ -1,6 +1,6 @@
 # Reprise de QEDRA
 
-Branche `maintenance/ci-recovery` issue de `main` à `eb6df01`. Lire AGENTS.md avant de poursuivre. Aucune fusion sans autorisation explicite.
+Branche `maintenance/ci-recovery` issue de `main` à `eb6df01`. Lire MISSION.md et AGENTS.md avant de poursuivre. Aucune fusion sans autorisation explicite.
 
 | Phase              | État | Résultat                                                                                                                      |
 | ------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -10,7 +10,7 @@ Branche `maintenance/ci-recovery` issue de `main` à `eb6df01`. Lire AGENTS.md a
 | Preuves            | 🟢   | Démonstration réussie, passeport VERIFIED, empreintes et HTML valides, dépôt propre après exécution                           |
 | Documentation      | 🔵   | Guides Linux français et anglais ajoutés, commandes identiques vérifiées avec bash -n. Parité du reste à compléter            |
 | Maintenance        | 🟠   | GitHub exécute quatre actions v4 sous Node.js 24 malgré leur cible Node.js 20                                                 |
-| Mission initiale   | ⚪   | Seul le début de la pièce jointe était accessible. Obtenir le texte intégral pour vérifier le périmètre restant               |
+| Mission initiale   | 🟠   | Sections 1 à 7 dans MISSION.md, fin du message tronquée                                                                       |
 
 ## Diagnostic et reproduction
 
@@ -20,6 +20,10 @@ Sous Linux avec Node.js 24.18.0 et pnpm 11.13.0, une copie neuve reproduit ENOEN
 
 Suivre le [guide Cloud](docs/fr/cloud-validation.md). Prettier a signalé ce journal au premier passage, puis réussi après correction. Tests réussis en local, dont 61 unitaires, 4 d’intégration, 3 adversariaux et 4 de bout en bout.
 
+## Accès et reprise
+
+Utiliser exclusivement le connecteur GitHub personnel SHS2030 pour [SHS2030/qedra](https://github.com/SHS2030/qedra), branche maintenance/ci-recovery. Ne pas utiliser les identifiants du terminal, ni modifier les autres comptes ou la configuration globale. Le connecteur a publié les guides au commit 99104ab. Le miroir Git local peut avoir des identifiants de commit différents. Vérifier les arbres et la tête distante avant chaque publication sans forcer.
+
 ## Prochaine action
 
-Vérifier la dernière publication avec `gh run list -b maintenance/ci-recovery -L 1` puis comparer les rubriques de README.md et docs/fr/README.fr.md et compléter la version française. Examiner ensuite les autres documents publics et les avertissements des actions. Le terminal utilise academy-haskari (403 en écriture). Publier via le connecteur SHS2030, récupérer la branche et vérifier le contenu avant synchronisation.
+Comparer les rubriques de README.md et docs/fr/README.fr.md. Poursuivre l’audit des neuf paquets, des applications et des contrôles CI. Restent les améliorations produit, la documentation bilingue et communautaire, les TP, la préparation de la version candidate et le dossier OpenAI de MISSION.md. Ne publier aucune version officielle sans validation.
