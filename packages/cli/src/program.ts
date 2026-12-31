@@ -177,7 +177,18 @@ function formatPassportVerification(
     `Repair artifact links: ${result.repairArtifactsValid ? "VERIFIED" : "INVALID"}`,
     `Standalone HTML: ${result.passportHtmlMatches ? "VERIFIED" : "INVALID"}`,
     `Referenced artifacts: ${String(result.artifactChecks.filter((check) => check.valid).length)} / ${String(result.artifactChecks.length)}`,
-    `Human approval required: ${String(result.humanApprovalRequired)}`,
+    ...result.artifactChecks
+      .filter((check) => !check.valid)
+      .map(
+        (check) =>
+          `Invalid artifact: ${JSON.stringify(check.path)} (${check.actualSha256 === null ? "unreadable or malformed" : check.actualSha256 !== check.expectedSha256 ? "hash mismatch" : "invalid document"})`,
+      ),
+    ...(result.evidenceHash === null
+      ? ["Check evidence/passport.json and its integrity before retrying."]
+      : !result.passportHtmlMatches
+        ? ["Check evidence/passport.html against the original bundle."]
+        : []),
+    `Human approval required: ${result.humanApprovalRequired === null ? "unknown" : String(result.humanApprovalRequired)}`,
   ];
   return `${lines.join("\n")}\n`;
 }

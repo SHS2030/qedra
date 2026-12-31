@@ -27,3 +27,7 @@ Utiliser exclusivement le connecteur GitHub personnel SHS2030 pour [SHS2030/qedr
 ## Prochaine action
 
 Comparer les rubriques de README.md et docs/fr/README.fr.md. Poursuivre l’audit des neuf paquets, des applications et des contrôles CI. Restent les améliorations produit, la documentation bilingue et communautaire, les TP, la préparation de la version candidate et le dossier OpenAI de MISSION.md. Ne publier aucune version officielle sans validation.
+
+## Diagnostics du passeport
+
+🟢 Les tests CLI (4/4), le typage et ESLint passent. Un HTML manquant préserve les vérifications indépendantes. La sortie texte identifie les fichiers invalides. Code 30 conservé. Prochaine action immédiate, contrôler et publier les guides communautaires.

@@ -822,7 +822,7 @@ export async function verifyPassportBundle(
     const htmlSource = await readFile(
       resolve(repositoryRoot, PASSPORT_HTML_PATH),
       "utf8",
-    );
+    ).catch(() => null);
     const htmlMatches = htmlSource === renderPassportHtml(passport);
     let repairArtifactsValid = false;
     try {

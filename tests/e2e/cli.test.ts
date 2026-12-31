@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, rename } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -437,11 +437,32 @@ describe.sequential("QEDRA direct-process CLI", () => {
         timeoutMs: 30_000,
       });
       expect(tampered.code).toBe(30);
+      const diagnostic = await runCli(["passport", "--verify"]);
+      expect(diagnostic.code).toBe(30);
+      expect(diagnostic.stdout).toContain(
+        'Invalid artifact: "evidence/recorded-change-set.json" (hash mismatch)',
+      );
       expect(parseCleanJson(tampered)).toMatchObject({
         status: "INVALID",
       });
     } finally {
       await writeFile(recordedChangeSetPath, recordedChangeSet, "utf8");
+    }
+
+    const htmlPath = resolve(REPOSITORY_ROOT, "evidence/passport.html");
+    const temporaryPath = htmlPath + "." + crypto.randomUUID();
+    await rename(htmlPath, temporaryPath);
+    try {
+      const missing = await runCli(["passport", "--verify", "--json"]);
+      expect(missing.code).toBe(30);
+      expect(parseCleanJson(missing)).toMatchObject({
+        status: "INVALID",
+        passportHtmlMatches: false,
+        evidenceHashValid: true,
+        artifactChecks,
+      });
+    } finally {
+      await rename(temporaryPath, htmlPath);
     }
 
     const regenerated = await runCli(["passport", "--json"], {
