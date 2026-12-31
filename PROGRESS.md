@@ -8,13 +8,13 @@ Branche `maintenance/ci-recovery` issue de `main` à `eb6df01`. Lire MISSION.md 
 | CI                 | 🟢   | [Exécution 52866371570](https://github.com/SHS2030/qedra/actions/runs/52866371570) réussie en 50 s avec archivage des preuves |
 | Validation locale  | 🟢   | Installation verrouillée, formatage, lint, typage strict, compilation et 72 tests réussis                                     |
 | Preuves            | 🟢   | Démonstration réussie, passeport VERIFIED, empreintes et HTML valides, dépôt propre après exécution                           |
-| Documentation      | 🔵   | Guides Linux français et anglais ajoutés, commandes identiques vérifiées avec bash -n. Parité du reste à compléter            |
+| Documentation      | 🔵   | README, guides Cloud, communauté et TP bilingues. Traductions historiques à compléter                                         |
 | Maintenance        | 🟠   | GitHub exécute quatre actions v4 sous Node.js 24 malgré leur cible Node.js 20                                                 |
 | Mission initiale   | 🟠   | Sections 1 à 7 dans MISSION.md, fin du message tronquée                                                                       |
 
 ## Diagnostic et reproduction
 
-Le [dernier échec historique](https://github.com/SHS2030/qedra/actions/runs/29782074064) sur main précédait tout lancement pour cause de facturation. La branche a réussi sans modification du workflow. La réparation en direct reste facultative et n’a pas été lancée.
+Le [dernier échec historique](https://github.com/SHS2030/qedra/actions/runs/29782074064) sur main précédait tout lancement pour cause de facturation. La première exécution sur la branche a réussi avant la modification de l’archive. La réparation en direct reste facultative et n’a pas été lancée.
 
 Sous Linux avec Node.js 24.18.0 et pnpm 11.13.0, une copie neuve reproduit ENOENT sur `mkdir /home/agent/.local/share/pnpm` avec `pnpm install --frozen-lockfile --offline`. À cache constant et avec les paquets disponibles, seul le changement de XDG_DATA_HOME vers /tmp/qdata suffit à réussir en 3,7 s. Un essai sur des dépendances déjà présentes masque le problème. npm signale pnpm 11.13.0 comme déprécié, sans incompatibilité démontrée ici. Aucun changement de version.
 
@@ -44,6 +44,10 @@ Utiliser exclusivement le connecteur GitHub personnel SHS2030 pour [SHS2030/qedr
 
 🟢 README.fr.md à la racine, liens locaux vérifiés. Trois TP et corrigés dans education. Contrôles observés, deux débits dans le contre-exemple, code 10, empreintes des requêtes identiques et séquence VERIFIED → INVALID → VERIFIED sur copie temporaire. Exécuter `node --import tsx education/check-bundle.ts` après la démo.
 
+## Évaluation de maturité
+
+🟢 [CI de fe240fa](https://github.com/SHS2030/qedra/actions/runs/52868328066) réussie. Passeport de l’archive 18288558534 vérifié après téléchargement, commit fe240fa8fcf134d117649c5ad128b6b2a8eb0865 et 10 empreintes concordantes sur 10. Six sondes doctor exécutées deux par deux, trois sans clé et trois avec une valeur fictive, toutes réussies sans divulgation. Voir [le bilan bilingue](docs/oss/readiness.md).
+
 ## Prochaine action
 
-Vérifier la CI du dernier commit avec le connecteur SHS2030 (event=push), puis récupérer son archive et vérifier les dix empreintes. Continuer la revue des neuf paquets et des applications, traduire les documents historiques de docs, vérifier la stabilité de doctor sous charge et traiter les avertissements de versions Actions. Flutter absent de cet environnement, Windows et SDK en direct non revalidés. Valider les TP avec des équipes indépendantes avant de revendiquer une adoption. Attendre les autorisations pour toute publication officielle ou fusion.
+Dans le connecteur GitHub SHS2030, consulter la dernière exécution de maintenance/ci-recovery avec event=push. Comparer les rubriques de `docs/architecture.md` à la version française à créer dans `docs/fr/architecture.md`, puis traiter les autres guides historiques. Continuer la revue détaillée des neuf paquets et des applications. Examiner les avertissements Actions sans modifier les versions imposées sans accord. Valider Windows, Flutter et la stabilité sous charge. Ne lancer le SDK en direct qu’avec autorisation. Obtenir des retours indépendants pour le dossier OpenAI. Aucune publication officielle, soumission ou fusion autorisée.
