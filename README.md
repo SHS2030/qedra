@@ -70,6 +70,8 @@ An explicitly requested live run additionally preserves `evidence/live-repair-re
 
 The repair is evidence for review, not authorization to merge. The successful Genesis result keeps `humanApprovalRequired: true`, `approvalStatus: "PENDING"`, `committed: false`, and `merged: false`. A candidate that creates a commit is reported with `committed: true` and rejected rather than promoted.
 
+Use **Show invalid only** in the offline dashboard to focus on failed integrity checks. The filter changes the view only and preserves the original evidence.
+
 ## Architecture
 
 ```mermaid

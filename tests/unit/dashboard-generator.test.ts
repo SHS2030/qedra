@@ -1,12 +1,14 @@
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
+import { dashboardShell } from "../../apps/evidence-dashboard/src/template.js";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {
   buildDashboardData,
   exactRequestHash,
   generateEvidenceDashboard,
+  renderDashboardFallback,
   renderEvidenceDashboard,
   serializeDashboardData,
   type DashboardArtifacts,
@@ -329,6 +331,23 @@ describe("evidence dashboard view model", () => {
 });
 
 describe("evidence dashboard HTML and generation", () => {
+  it("preserves literal replacement tokens in embedded evidence", () => {
+    const serialized = JSON.stringify({ label: "$$ $& $` $'" });
+    expect(dashboardShell(serialized)).toContain(
+      ">" + serialized + "</script>",
+    );
+  });
+
+  it("ships the same offline fallback and filter as the renderer", async () => {
+    const html = await readFile(
+      "apps/evidence-dashboard/public/index.html",
+      "utf8",
+    );
+    expect(html.replaceAll("\r\n", "\n")).toBe(renderDashboardFallback());
+    expect(html).toContain('aria-controls="integrity-checks"');
+    expect(html).toContain('id="check-count" role="status"');
+  });
+
   it("contains all judge-facing sections without external scripts or assets", () => {
     const html = renderEvidenceDashboard(makeArtifacts());
 

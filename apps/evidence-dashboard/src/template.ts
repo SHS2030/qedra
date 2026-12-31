@@ -103,6 +103,7 @@ const SHELL = `<!doctype html>
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr); gap: 54px; align-items: end; }
     h1, h2, h3, p { margin-top: 0; }
     h1 {
+      overflow-wrap: anywhere;
       max-width: 850px;
       margin-bottom: 20px;
       font-size: clamp(2.8rem, 7vw, 6.4rem);
@@ -210,6 +211,11 @@ const SHELL = `<!doctype html>
     .file-list, .check-list, .command-list, .plain-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
     .file-list li, .check-list li, .command-list li, .plain-list li { border: 1px solid var(--line); border-radius: 11px; background: rgba(7, 19, 15, 0.62); padding: 12px 14px; }
     .file-list code, .command-list code { color: #c8ebdb; font-size: 0.78rem; }
+    .check-list li[hidden] { display: none; }
+    .check-tools { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; color: var(--muted); }
+    .check-tools[hidden] { display: none; }
+    .check-tools label { cursor: pointer; }
+    .check-tools input { accent-color: var(--mint); }
     .check-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; }
     .check-copy strong { display: block; margin: 2px 0 4px; }
     .check-copy code { display: block; color: var(--quiet); font-size: 0.67rem; overflow-wrap: anywhere; }
@@ -260,13 +266,17 @@ const SHELL = `<!doctype html>
       .hero-aside { border-top: 1px solid var(--line-strong); border-left: 0; padding: 20px 0 0; }
       .verdicts { grid-template-columns: 1fr; }
       .verdict + .verdict { border-top: 1px solid var(--line); border-left: 0; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 600px) {
       .wrap { width: min(100% - 28px, 1180px); }
       .nav-copy { display: none; }
       .hero { padding-top: 52px; }
+      .panel-header { flex-wrap: wrap; }
+      .panel-body, .panel-header { padding: 16px; }
+      .panel { overflow-wrap: anywhere; }
+      h1 { font-size: clamp(1.5rem, 8vw, 2.8rem); line-height: 1.1; }
       .section { padding-top: 56px; }
       .timeline-item { grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 14px; }
       .timeline-item > .badge { grid-column: 2; justify-self: start; }
@@ -310,7 +320,7 @@ const SHELL = `<!doctype html>
   </header>
 
   <main id="main-content" class="wrap">
-    <p class="empty-note" id="load-status" role="status" aria-live="polite">This polished shell is ready. Run <code>pnpm demo</code> to generate local evidence.</p>
+    <p class="empty-note" id="load-status" role="status" aria-live="polite">Run <code>pnpm demo</code> to generate local evidence.</p>
 
     <section class="section" aria-labelledby="initial-title">
       <div class="section-heading"><span class="section-index">01 · Baseline</span><div><h2 id="initial-title">Initial state</h2><p class="section-intro">Wallet balances seeded before the timeout-after-commit attack begins.</p></div></div>
@@ -361,7 +371,7 @@ const SHELL = `<!doctype html>
     <section class="section" aria-labelledby="integrity-title">
       <div class="section-heading"><span class="section-index">07 · Attest</span><div><h2 id="integrity-title">Passport integrity</h2><p class="section-intro">Canonical SHA-256 checks bind the passport and embedded repair evidence. Cross-artifact checks make substitutions visible.</p></div></div>
       <div class="grid-2">
-        <article class="panel"><div class="panel-header"><div><h3>Integrity checks</h3><p>Recomputed locally from the generated objects.</p></div><span class="badge tone-warn" id="passport-integrity-badge">Not verified</span></div><div class="panel-body"><ul class="check-list" id="integrity-checks"><li><span class="badge tone-warn">Pending</span><span class="check-copy"><strong>Evidence not generated</strong></span></li></ul></div></article>
+        <article class="panel"><div class="panel-header"><div><h3>Integrity checks</h3><p>Recomputed locally from the generated objects.</p></div><span class="badge tone-warn" id="passport-integrity-badge">Not verified</span></div><div class="panel-body"><div class="check-tools" id="check-tools" hidden><label><input type="checkbox" id="invalid-only" aria-controls="integrity-checks"> Show invalid only</label><span id="check-count" role="status"></span></div><ul class="check-list" id="integrity-checks"><li><span class="badge tone-warn">Pending</span><span class="check-copy"><strong>Evidence not generated</strong></span></li></ul></div></article>
         <article class="panel"><div class="panel-header"><div><h3>Repository evidence</h3><p>Commit metadata and documented limitations.</p></div></div><div class="panel-body"><dl class="facts" id="repository-facts"><div class="fact"><dt>Commit</dt><dd>Not generated</dd></div></dl><h3 style="margin-top:22px">Limitations</h3><ul class="plain-list" id="limitations"><li>Evidence not generated.</li></ul></div></article>
       </div>
       <article class="panel" style="margin-top:16px"><div class="panel-header"><div><h3>Reproduction commands</h3><p>Run these commands to regenerate or verify the evidence.</p></div></div><div class="panel-body"><ul class="command-list" id="reproduction-commands"><li><code>pnpm demo</code></li></ul></div></article>
@@ -561,6 +571,20 @@ const SHELL = `<!doctype html>
           item.append(copy);
           checks.append(item);
         });
+        const filter = byId("invalid-only");
+        const results = data.passport.checks;
+        const invalid = results.filter((check) => !check.valid).length;
+        const updateChecks = () => {
+          results.forEach((check, index) => {
+            checks.children[index].hidden = filter.checked && check.valid;
+          });
+          setText("check-count", results.length === 0 ? "No checks recorded" :
+            filter.checked && invalid === 0 ? "No invalid checks" :
+            invalid + " invalid / " + results.length + " total");
+        };
+        filter.addEventListener("change", updateChecks);
+        byId("check-tools").hidden = false;
+        updateChecks();
       }
       renderFacts("repository-facts", [
         ["Commit", data.passport.repository.commit, true],
@@ -600,5 +624,5 @@ export function dashboardShell(serializedData: string): string {
   if (!SHELL.includes(SHELL_DATA_MARKER)) {
     throw new Error("Dashboard shell data marker is missing.");
   }
-  return SHELL.replace(SHELL_DATA_MARKER, serializedData);
+  return SHELL.replace(SHELL_DATA_MARKER, () => serializedData);
 }

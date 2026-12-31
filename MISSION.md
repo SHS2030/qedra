@@ -97,4 +97,14 @@ Préparer un dossier de candidature professionnel en français et en anglais pr�
 
 Ne jamais fabriquer de statistiques, d’utilisateurs, de contributions, de téléchargements, d’étoiles ou de preuves.
 
-> Note de transcription. Le message accessible s’arrête après « ou de preuves d ». Vérifier la suite sur le document original lorsqu’il sera disponible.
+## 8. Ressources et sécurité
+
+Ces sections de reprise réunissent les consignes complémentaires du responsable du projet. Ne jamais inventer de preuves d’adoption. Suspendre les travaux exigeant Daybreak ou un accès de confiance supplémentaire. Utiliser uniquement les ressources et autorisations existantes, sans nouvelle clé physique ou API, vérification d’identité, souscription payante ni affaiblissement des protections. Conserver la réparation en direct en attente. Documenter tout blocage et poursuivre les tâches indépendantes.
+
+## 9. Exécution et continuité
+
+Prioriser la CI et les tests existants. Vérifier chaque correction, conserver les échecs utiles et publier les étapes cohérentes sur maintenance/ci-recovery avec le seul connecteur SHS2030. Ne pas recommencer les travaux validés. Lire AGENTS.md, MISSION.md et PROGRESS.md à la reprise. Le journal doit préciser les résultats vérifiés, les tâches restantes, les blocages et la prochaine action exécutable.
+
+## 10. Communication et décisions
+
+Communiquer exclusivement en français avant et après les opérations importantes. Présenter les états avec les indicateurs définis dans AGENTS.md. Garder les commandes intactes et la documentation publique bilingue. Poursuivre le développement, la maintenance, les tests, l’interface, les TP et la candidature avec les moyens disponibles. Ne pas envoyer de candidature, publier de version officielle ni fusionner dans main sans accord explicite.

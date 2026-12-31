@@ -48,6 +48,8 @@ Ouvrir `evidence/dashboard/index.html` pour suivre le scénario et `evidence/pas
 - `evidence/dashboard/data.json`
 - `evidence/dashboard/index.html`
 
+Dans le tableau de bord hors ligne, cocher **Show invalid only** pour isoler les contrôles invalides. Le compteur indique leur nombre sans modifier les preuves. Voir la [mission fondatrice](docs/fr/genesis-prompt.md) et le [journal en français](docs/fr/genesis-run.md).
+
 ## Architecture
 
 ```mermaid

@@ -8,9 +8,9 @@ Branche `maintenance/ci-recovery` issue de `main` à `eb6df01`. Lire MISSION.md 
 | CI                 | 🟢   | [Exécution 52866371570](https://github.com/SHS2030/qedra/actions/runs/52866371570) réussie en 50 s avec archivage des preuves |
 | Validation locale  | 🟢   | Installation verrouillée, formatage, lint, typage strict, compilation et 72 tests réussis                                     |
 | Preuves            | 🟢   | Démonstration réussie, passeport VERIFIED, empreintes et HTML valides, dépôt propre après exécution                           |
-| Documentation      | 🔵   | README, guides techniques, communauté et TP bilingues. Archives Genesis à compléter                                           |
+| Documentation      | 🔵   | README, guides techniques, communauté et TP bilingues. Historique Genesis et mission disponibles en français                  |
 | Maintenance        | 🟠   | GitHub exécute quatre actions v4 sous Node.js 24 malgré leur cible Node.js 20                                                 |
-| Mission initiale   | 🟠   | Sections 1 à 7 dans MISSION.md, fin du message tronquée                                                                       |
+| Mission initiale   | 🟠   | Sections 1 à 10 reconstituées à partir des consignes reçues, sans supposer une suite textuelle                                |
 
 ## Diagnostic et reproduction
 
@@ -50,8 +50,18 @@ Utiliser exclusivement le connecteur GitHub personnel SHS2030 pour [SHS2030/qedr
 
 ## Prochaine action
 
-Dans le connecteur GitHub SHS2030, consulter la dernière exécution de maintenance/ci-recovery avec event=push. Comparer les journaux historiques Genesis aux traductions françaises restantes. Continuer la revue détaillée des neuf paquets et des applications. Examiner les avertissements Actions sans modifier les versions imposées sans accord. Valider Windows, Flutter et la stabilité sous charge. Ne lancer le SDK en direct qu’avec autorisation. Obtenir des retours indépendants pour le dossier OpenAI. Aucune publication officielle, soumission ou fusion autorisée.
+Dans le connecteur GitHub SHS2030, consulter la dernière exécution de maintenance/ci-recovery avec event=push. Continuer la revue détaillée des neuf paquets et des applications. Examiner les avertissements Actions sans modifier les versions imposées sans accord. Valider Windows, Flutter et la stabilité sous charge. Ne lancer le SDK en direct qu’avec autorisation. Obtenir des retours indépendants pour le dossier OpenAI. Aucune publication officielle, soumission ou fusion autorisée.
 
 ## Documentation technique
 
-🟢 Sept guides français ajoutés, dont les 20 risques du modèle de menace. Liens locaux des README et guides vérifiés. Les README distinguent la démo sans clé de l’essai M6 interrompu sans patch. Les journaux Genesis originaux restent inchangés. Prochaine étape documentaire, établir la correspondance des jalons M0 à M7 en français.
+🟢 Sept guides français ajoutés, dont les 20 risques du modèle de menace. Liens locaux des README et guides vérifiés. Les README distinguent la démo sans clé de l’essai M6 interrompu sans patch. Les journaux Genesis originaux restent inchangés. Les jalons M0 à M7 figurent maintenant dans docs/fr/genesis-run.md.
+
+## Interface et continuité sans nouvel accès
+
+🟢 Filtre des contrôles invalides, annonce du résultat aux lecteurs d’écran, correction du débordement du titre et du panneau de réparation. Les séquences de remplacement JavaScript dans les données sont conservées littéralement. Sept tests du tableau de bord, lint ciblé, typage strict et 109 références locales vérifiés. Chromium hors ligne en mémoire, 320, 390, 768, 1024 et 1280 pixels, états vide, valide et invalide simulé. Aucun débordement sur les dix vues avec données. Les URL file:// restent interdites par la politique du navigateur Cloud.
+
+🟢 Mission complétée à partir des consignes disponibles. La version française des archives regroupe les deux textes Genesis identiques et retrace M0 à M7.
+
+⚪ Daybreak, SDK en direct et opérations demandant de nouveaux accès suspendus. Aucun achat, aucune clé supplémentaire ni modification globale. Continuer avec le connecteur SHS2030 et les tests déterministes.
+
+Prochaine action immédiate, vérifier la dernière exécution push de la branche et son archive. Puis contrôler les interfaces du client Flutter sans installer de SDK et compléter les TP avec les nouveaux diagnostics.
