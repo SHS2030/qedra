@@ -50,6 +50,8 @@ Ouvrir `evidence/dashboard/index.html` pour suivre le scénario et `evidence/pas
 
 Dans le tableau de bord hors ligne, cocher **Show invalid only** pour isoler les contrôles invalides. Le compteur indique leur nombre sans modifier les preuves. Voir la [mission fondatrice](docs/fr/genesis-prompt.md) et le [journal en français](docs/fr/genesis-run.md).
 
+Après la démonstration, `pnpm demo:wallet` démarre les [trois services locaux](apps/demo-wallet-flutter/README.fr.md) du client facultatif. Utiliser uniquement les données fictives. Arrêter avec Ctrl+C.
+
 ## Architecture
 
 ```mermaid

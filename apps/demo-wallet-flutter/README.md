@@ -1,5 +1,7 @@
 # QEDRA demo wallet
 
+[Français](README.fr.md)
+
 This minimal Flutter client visualizes the deterministic
 `TRANSFER_IDEMPOTENCY` proof against two wallet API targets. It executes the
 same six HTTP operations against the deliberately vulnerable target and the
@@ -24,12 +26,11 @@ flutter test --no-pub
 
 ## Endpoint configuration
 
-The defaults expect vulnerable and corrected wallet APIs on ports 3001 and
-3002, and a served standalone passport on port 4173. This repository does not
-include generated platform runners or a command that starts those three local
-services, so `flutter run` is not part of the verified Genesis demo. After a
-distributor adds a platform runner and supplies the services, endpoints can be
-overridden with compile-time definitions such as:
+At the repository root, run `pnpm demo` and then `pnpm demo:wallet`. Keep this terminal open. The launcher verifies the evidence before starting two disposable in-memory wallets on 127.0.0.1 ports 3001 and 3002 and a passport snapshot on port 4173. Only the passport HTML route is served by the third service. Restart after regenerating evidence. Stop with Ctrl+C.
+
+Use only synthetic data in a private local session. Never forward or expose the ports. If a port is busy, stop the conflicting demo you own or wait until it is free. An invalid passport must be preserved for diagnosis before regenerating it in a clean copy.
+
+The Flutter client still requires a generated platform runner. After adding a runner, a distributor may override its default endpoints with compile-time definitions.
 
 ```powershell
 flutter run -d windows `

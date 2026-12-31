@@ -17,3 +17,9 @@ Attendre 0, 10, 0, 0. Exiger 10 uniquement pour l’exemple volontairement fauti
 Expect VERIFIED, INVALID, VERIFIED. A newline changes the recorded bytes while preserving JSON meaning. The recorded repair uses `record-replay` and `humanApprovalRequired` is true. Reject both claims. Require a human review of the diff and an independent trusted copy of the evidence. Integrity alone cannot authenticate its author.
 
 Attendre VERIFIED, INVALID, VERIFIED. Un saut de ligne modifie les octets sans changer le sens du JSON. La réparation utilise `record-replay` et `humanApprovalRequired` vaut true. Rejeter les deux affirmations. Exiger une revue humaine du diff et une copie indépendante fiable des preuves. L’intégrité seule ne permet pas d’authentifier l’auteur.
+
+## Optional exercise / Exercice facultatif
+
+The filter should show no invalid checks on the verified source. The lab changed a temporary copy. The local server provides a snapshot of the verified HTML. A successful HTTP response shows availability only. Review remains mandatory. Award one point for each observation and one for the distinction between availability and approval.
+
+Le filtre ne doit afficher aucun contrôle invalide sur la source vérifiée. Le TP a modifié une copie temporaire. Le serveur local fournit un instantané du HTML vérifié. Une réponse HTTP réussie prouve seulement la disponibilité. La revue reste obligatoire. Accorder un point par observation et un point pour la distinction entre disponibilité et approbation.

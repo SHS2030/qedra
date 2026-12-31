@@ -6,11 +6,11 @@ Branche `maintenance/ci-recovery` issue de `main` à `eb6df01`. Lire MISSION.md 
 | ------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Consignes et accès | 🟢   | Préférences dans AGENTS.md, publication vérifiée avec le connecteur GitHub SHS2030 au commit 5fdf9cb                          |
 | CI                 | 🟢   | [Exécution 52866371570](https://github.com/SHS2030/qedra/actions/runs/52866371570) réussie en 50 s avec archivage des preuves |
-| Validation locale  | 🟢   | Installation verrouillée, formatage, lint, typage strict, compilation et 72 tests réussis                                     |
+| Validation locale  | 🟢   | Validation initiale de 72 tests réussie. Deux nouveaux tests unitaires et un test HTTP ajoutés ensuite                        |
 | Preuves            | 🟢   | Démonstration réussie, passeport VERIFIED, empreintes et HTML valides, dépôt propre après exécution                           |
 | Documentation      | 🔵   | README, guides techniques, communauté et TP bilingues. Historique Genesis et mission disponibles en français                  |
 | Maintenance        | 🟠   | GitHub exécute quatre actions v4 sous Node.js 24 malgré leur cible Node.js 20                                                 |
-| Mission initiale   | 🟠   | Sections 1 à 10 reconstituées à partir des consignes reçues, sans supposer une suite textuelle                                |
+| Mission initiale   | 🟠   | Sections 1 à 10 établies à partir des consignes reçues, formulation originale de la fin indisponible                          |
 
 ## Diagnostic et reproduction
 
@@ -48,7 +48,7 @@ Utiliser exclusivement le connecteur GitHub personnel SHS2030 pour [SHS2030/qedr
 
 🟢 [CI de fe240fa](https://github.com/SHS2030/qedra/actions/runs/52868328066) réussie. Passeport de l’archive 18288558534 vérifié après téléchargement, commit fe240fa8fcf134d117649c5ad128b6b2a8eb0865 et 10 empreintes concordantes sur 10. Six sondes doctor exécutées deux par deux, trois sans clé et trois avec une valeur fictive, toutes réussies sans divulgation. Voir [le bilan bilingue](docs/oss/readiness.md).
 
-## Prochaine action
+## Travaux de fond
 
 Dans le connecteur GitHub SHS2030, consulter la dernière exécution de maintenance/ci-recovery avec event=push. Continuer la revue détaillée des neuf paquets et des applications. Examiner les avertissements Actions sans modifier les versions imposées sans accord. Valider Windows, Flutter et la stabilité sous charge. Ne lancer le SDK en direct qu’avec autorisation. Obtenir des retours indépendants pour le dossier OpenAI. Aucune publication officielle, soumission ou fusion autorisée.
 
@@ -64,4 +64,12 @@ Dans le connecteur GitHub SHS2030, consulter la dernière exécution de maintena
 
 ⚪ Daybreak, SDK en direct et opérations demandant de nouveaux accès suspendus. Aucun achat, aucune clé supplémentaire ni modification globale. Continuer avec le connecteur SHS2030 et les tests déterministes.
 
-Prochaine action immédiate, vérifier la dernière exécution push de la branche et son archive. Puis contrôler les interfaces du client Flutter sans installer de SDK et compléter les TP avec les nouveaux diagnostics.
+## Services pédagogiques
+
+🟢 [CI c636ec9](https://github.com/SHS2030/qedra/actions/runs/52871863838) réussie. Archive 18290538120 vérifiée, 10 fichiers conformes sur 10.
+
+🟢 Exécuter `pnpm demo` puis `pnpm demo:wallet` dans le dépôt. Les services utilisent uniquement 127.0.0.1 et des portefeuilles fictifs en mémoire. Tests d’intégration 5/5, TypeScript strict et ESLint réussis. Vérification séparée des octets du passeport, du nettoyage après conflit de port et de la fermeture sur signal. Tous les services de test ont été arrêtés. Guides anglais et français et exercice facultatif ajoutés. Aucune validation native Flutter revendiquée.
+
+## Prochaine action exécutable
+
+Utiliser le connecteur SHS2030 avec le filtre event=push pour contrôler la dernière CI et son archive. Vérifier le commit du passeport et les empreintes du lot. Poursuivre les tests locaux indépendants sans Daybreak, sans accès supplémentaire et sans demander de clé. Avant toute diffusion, obtenir les résultats Windows et Flutter lorsqu’ils seront disponibles, puis des retours indépendants documentés. Ne pas fusionner ni publier de version officielle.

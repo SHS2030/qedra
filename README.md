@@ -72,6 +72,8 @@ The repair is evidence for review, not authorization to merge. The successful Ge
 
 Use **Show invalid only** in the offline dashboard to focus on failed integrity checks. The filter changes the view only and preserves the original evidence.
 
+After the demo, `pnpm demo:wallet` starts [three loopback services](apps/demo-wallet-flutter/README.md) for the optional client. Use synthetic data only. Stop with Ctrl+C.
+
 ## Architecture
 
 ```mermaid

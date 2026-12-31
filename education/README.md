@@ -46,3 +46,9 @@ Expected submission and rubric: invalid and restored verification results (4), r
 Livrable attendu et barème, résultats avant et après restauration (4), examen de l’affirmation avec les deux champs (4), un risque résiduel (2).
 
 [Instructor solutions / Corrigés enseignants](solutions.md)
+
+## Optional diagnostic exercise / Exercice facultatif de diagnostic
+
+After lab 3, open `evidence/dashboard/index.html`. Under **Passport integrity**, toggle **Show invalid only**. Explain why a successful check of the original bundle is compatible with the temporary INVALID result. Then run `pnpm demo:wallet` in the isolated clone. Compare the passport at `http://127.0.0.1:4173/evidence/passport.html` with the local file. Stop with Ctrl+C. Never forward ports. Submit the two observations and a justification of the approval decision.
+
+Après le TP 3, ouvrir `evidence/dashboard/index.html`. Dans **Passport integrity**, cocher **Show invalid only**. Expliquer pourquoi le succès du lot original est compatible avec le résultat temporaire INVALID. Exécuter ensuite `pnpm demo:wallet` dans la copie isolée. Comparer le passeport à l’adresse `http://127.0.0.1:4173/evidence/passport.html` au fichier local. Arrêter avec Ctrl+C. Ne jamais transférer les ports. Remettre les deux observations et justifier la décision d’approbation.
