@@ -245,7 +245,7 @@ node --import tsx packages/cli/src/bin.ts repair TRANSFER_IDEMPOTENCY --replay -
 
 The live adapter uses the official `@openai/codex-sdk`. It starts each attempt inside the declared isolated worktree with workspace-only writes, no interactive approvals, and network access disabled for the repair sandbox. The request permits at most three attempts, 120 seconds per attempt, and two consecutive no-progress assessments. The adapter also enforces hard upper bounds, cancellation, deterministic post-attempt validation, rejects a candidate that creates a commit, and never merges or promotes changes automatically.
 
-Live mode is currently **implemented but not executed in the Genesis evidence run** because no `OPENAI_API_KEY` was supplied. QEDRA records this as an external authentication blocker and continues all credential-free phases. It never invents a Codex response, model name, token count, cost, call ID, or success.
+The credential-free Genesis demo did not invoke the SDK. A [separate live attempt](docs/genesis-run.md#m6--secure-live-credential-handoff-and-resumed-validation) failed with `LIVE_EXECUTION_FAILED` and produced no patch. Without a key, live repair is unavailable. QEDRA records this as an external authentication blocker and continues all credential-free phases. It never invents a Codex response, model name, token count, cost, call ID, or success.
 
 The repository integrates a real Codex SDK contract, but the Genesis evidence makes no claim that GPT-5.6—or any other model—was invoked. A model identity is recorded only when it is observable from an authorized live SDK run.
 

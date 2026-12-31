@@ -185,7 +185,7 @@ Après l’attaque, `pnpm --silent qedra repair TRANSFER_IDEMPOTENCY --replay` a
 
 Le mode facultatif utilise `@openai/codex-sdk`. Son environnement limite les écritures aux chemins autorisés, désactive le réseau de la sandbox et interdit les approbations interactives. La demande prévoit trois essais au maximum, 120 secondes chacun et un arrêt après deux évaluations consécutives sans progrès. Les validations déterministes rejettent une modification de l’historique Git ou un commit créé par le candidat.
 
-La campagne Genesis n’a pas exécuté le mode en direct. Après autorisation et vérification du budget, fournir `OPENAI_API_KEY` dans l’environnement du processus ou dans `.env.local` ignoré par Git. Ne jamais partager sa valeur. Vérifier la disponibilité avec `pnpm --silent qedra doctor --json`, reproduire l’attaque puis demander explicitement `pnpm --silent qedra repair TRANSFER_IDEMPOTENCY --live --json`. Les fichiers `live-repair-request.json`, `live-repair-report.json` et `live-repair.diff` restent séparés du passeport déterministe.
+La démonstration Genesis sans clé utilise la reproduction. Un [essai distinct en direct](docs/fr/codex-collaboration.md) a échoué sans produire de correction. Après autorisation et vérification du budget, fournir `OPENAI_API_KEY` dans l’environnement du processus ou dans `.env.local` ignoré par Git. Ne jamais partager sa valeur. Vérifier la disponibilité avec `pnpm --silent qedra doctor --json`, reproduire l’attaque puis demander explicitement `pnpm --silent qedra repair TRANSFER_IDEMPOTENCY --live --json`. Les fichiers `live-repair-request.json`, `live-repair-report.json` et `live-repair.diff` restent séparés du passeport déterministe.
 
 ## Passeport et tableau de bord
 
@@ -226,7 +226,7 @@ Le cœur communautaire couvre les lois, les scénarios, la vérification, la CLI
 
 La [feuille de route](ROADMAP.md) précise les prochaines validations. Les pistes à plus long terme incluent les lois d’autorisation, de confidentialité et de compatibilité des API, la signature des preuves, les environnements isolés multilangages, les évaluations budgétées et les files de revue.
 
-Voir le [résumé](docs/fr/README.fr.md), le [guide Cloud](docs/fr/cloud-validation.md), les [TP](education/README.md) et le [dossier Codex](docs/oss/application.fr.md). Les documents historiques en anglais couvrent [l’architecture](docs/architecture.md), [la démonstration](docs/demo-script.md), [les tests](docs/testing-instructions.md), [les risques](docs/threat-model.md) et [la campagne Genesis](docs/genesis-run.md).
+Voir le [résumé](docs/fr/README.fr.md), le [guide Cloud](docs/fr/cloud-validation.md), les [TP](education/README.md) et le [dossier Codex](docs/oss/application.fr.md). Consulter aussi [l’architecture en français](docs/fr/architecture.md), [la démonstration](docs/fr/demo-script.md), [les tests](docs/fr/testing-instructions.md), [la sécurité](docs/fr/threat-model.md) et [l’environnement](docs/fr/environment.md). Les documents historiques en anglais couvrent [l’architecture](docs/architecture.md), [la démonstration](docs/demo-script.md), [les tests](docs/testing-instructions.md), [les risques](docs/threat-model.md) et [la campagne Genesis](docs/genesis-run.md).
 
 ## Licence
 

@@ -8,7 +8,7 @@ Branche `maintenance/ci-recovery` issue de `main` à `eb6df01`. Lire MISSION.md 
 | CI                 | 🟢   | [Exécution 52866371570](https://github.com/SHS2030/qedra/actions/runs/52866371570) réussie en 50 s avec archivage des preuves |
 | Validation locale  | 🟢   | Installation verrouillée, formatage, lint, typage strict, compilation et 72 tests réussis                                     |
 | Preuves            | 🟢   | Démonstration réussie, passeport VERIFIED, empreintes et HTML valides, dépôt propre après exécution                           |
-| Documentation      | 🔵   | README, guides Cloud, communauté et TP bilingues. Traductions historiques à compléter                                         |
+| Documentation      | 🔵   | README, guides techniques, communauté et TP bilingues. Archives Genesis à compléter                                           |
 | Maintenance        | 🟠   | GitHub exécute quatre actions v4 sous Node.js 24 malgré leur cible Node.js 20                                                 |
 | Mission initiale   | 🟠   | Sections 1 à 7 dans MISSION.md, fin du message tronquée                                                                       |
 
@@ -50,4 +50,8 @@ Utiliser exclusivement le connecteur GitHub personnel SHS2030 pour [SHS2030/qedr
 
 ## Prochaine action
 
-Dans le connecteur GitHub SHS2030, consulter la dernière exécution de maintenance/ci-recovery avec event=push. Comparer les rubriques de `docs/architecture.md` à la version française à créer dans `docs/fr/architecture.md`, puis traiter les autres guides historiques. Continuer la revue détaillée des neuf paquets et des applications. Examiner les avertissements Actions sans modifier les versions imposées sans accord. Valider Windows, Flutter et la stabilité sous charge. Ne lancer le SDK en direct qu’avec autorisation. Obtenir des retours indépendants pour le dossier OpenAI. Aucune publication officielle, soumission ou fusion autorisée.
+Dans le connecteur GitHub SHS2030, consulter la dernière exécution de maintenance/ci-recovery avec event=push. Comparer les journaux historiques Genesis aux traductions françaises restantes. Continuer la revue détaillée des neuf paquets et des applications. Examiner les avertissements Actions sans modifier les versions imposées sans accord. Valider Windows, Flutter et la stabilité sous charge. Ne lancer le SDK en direct qu’avec autorisation. Obtenir des retours indépendants pour le dossier OpenAI. Aucune publication officielle, soumission ou fusion autorisée.
+
+## Documentation technique
+
+🟢 Sept guides français ajoutés, dont les 20 risques du modèle de menace. Liens locaux des README et guides vérifiés. Les README distinguent la démo sans clé de l’essai M6 interrompu sans patch. Les journaux Genesis originaux restent inchangés. Prochaine étape documentaire, établir la correspondance des jalons M0 à M7 en français.
