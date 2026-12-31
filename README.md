@@ -1,5 +1,9 @@
 # QEDRA
 
+[![QEDRA CI](https://github.com/SHS2030/qedra/actions/workflows/ci.yml/badge.svg?branch=maintenance%2Fci-recovery)](https://github.com/SHS2030/qedra/actions/workflows/ci.yml?query=branch%3Amaintenance%2Fci-recovery)
+
+[Français](README.fr.md) · [Cloud setup](docs/cloud-validation.md) · [Labs](education/README.md) · [FAQ](SUPPORT.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+
 > Autonomous code must prove itself.
 
 QEDRA is an open-core evidence layer for autonomous software engineering. It turns a non-negotiable software law into an executable invariant, attacks a real application with a reproducible counterexample, runs a bounded repair workflow in an isolated Git worktree, replays the exact attack, and emits a machine-verifiable evidence passport for a human reviewer.

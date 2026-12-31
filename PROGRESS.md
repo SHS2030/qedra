@@ -24,18 +24,26 @@ Suivre le [guide Cloud](docs/fr/cloud-validation.md). Prettier a signalé ce jou
 
 Utiliser exclusivement le connecteur GitHub personnel SHS2030 pour [SHS2030/qedra](https://github.com/SHS2030/qedra), branche maintenance/ci-recovery. Ne pas utiliser les identifiants du terminal, ni modifier les autres comptes ou la configuration globale. Le connecteur a publié les guides au commit 99104ab. Le miroir Git local peut avoir des identifiants de commit différents. Vérifier les arbres et la tête distante avant chaque publication sans forcer.
 
-## Prochaine action
-
-Comparer les rubriques de README.md et docs/fr/README.fr.md. Poursuivre l’audit des neuf paquets, des applications et des contrôles CI. Restent les améliorations produit, la documentation bilingue et communautaire, les TP, la préparation de la version candidate et le dossier OpenAI de MISSION.md. Ne publier aucune version officielle sans validation.
-
 ## Diagnostics du passeport
 
-🟢 Les tests CLI (4/4), le typage et ESLint passent. Un HTML manquant préserve les vérifications indépendantes. La sortie texte identifie les fichiers invalides. Code 30 conservé. Prochaine action immédiate, contrôler et publier les guides communautaires.
+🟢 Les tests CLI (4/4), le typage et ESLint passent. Un HTML manquant préserve les vérifications indépendantes. La sortie texte identifie les fichiers invalides. Code 30 conservé.
 
 ## Communauté et candidature
 
-🟢 Guides communautaires, modèles GitHub et liens locaux vérifiés. Voir docs/oss/application.fr.md pour les critères du formulaire officiel et les preuves manquantes. 🟠 0.1.1-rc.1 est une proposition dans CHANGELOG.md. Aucune soumission ni publication officielle. Prochaine action, valider les TP sur données fictives.
+🟢 Guides communautaires, modèles GitHub et liens locaux vérifiés. Voir docs/oss/application.fr.md pour les critères du formulaire officiel et les preuves manquantes. 🟠 0.1.1-rc.1 est une proposition dans CHANGELOG.md. Aucune soumission ni publication officielle.
 
 ## Archive de preuves
 
-🟢 La CI de 17cd442 a réussi (exécution 52867301793). Le contrôle des chemins de l’archive couvre 10 références sur 10 après ajout de constitutions/qedra.yaml. Vérifier la prochaine exécution avec le filtre event=push du connecteur SHS2030.
+🟢 La CI de 17cd442 a réussi (exécution 52867301793). Le contrôle des chemins de l’archive couvre 10 références sur 10 après ajout de constitutions/qedra.yaml.
+
+## Validation de la révision pédagogique
+
+🟢 [CI de d553a87](https://github.com/SHS2030/qedra/actions/runs/52868015734) réussie. Archive 18288653927 téléchargée, les 10 empreintes SHA-256 concordent, constitution comprise.
+
+🟢 Nouvelle copie Linux, cache et stockage neufs. Installation verrouillée en 19,3 s. Le premier essai sous charge a échoué dans le test CLI de présence de clé fictive (30 au lieu de 0). Relance isolée réussie. Cause précise non établie. Le délai de la sonde pnpm passe de 5 à 12 s. Les sondes ne reçoivent plus les deux clés API. La révision complète passe ensuite en série, y compris formatage, lint, typage, 72 tests, compilation, démo, vérification du passeport et dépôt propre.
+
+🟢 README.fr.md à la racine, liens locaux vérifiés. Trois TP et corrigés dans education. Contrôles observés, deux débits dans le contre-exemple, code 10, empreintes des requêtes identiques et séquence VERIFIED → INVALID → VERIFIED sur copie temporaire. Exécuter `node --import tsx education/check-bundle.ts` après la démo.
+
+## Prochaine action
+
+Vérifier la CI du dernier commit avec le connecteur SHS2030 (event=push), puis récupérer son archive et vérifier les dix empreintes. Continuer la revue des neuf paquets et des applications, traduire les documents historiques de docs, vérifier la stabilité de doctor sous charge et traiter les avertissements de versions Actions. Flutter absent de cet environnement, Windows et SDK en direct non revalidés. Valider les TP avec des équipes indépendantes avant de revendiquer une adoption. Attendre les autorisations pour toute publication officielle ou fusion.

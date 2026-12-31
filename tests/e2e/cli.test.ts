@@ -164,7 +164,10 @@ describe.sequential("QEDRA direct-process CLI", () => {
       environment: { OPENAI_API_KEY: SECRET_SENTINEL },
       timeoutMs: 60_000,
     });
-    expect(keyPresenceProbe.code).toBe(0);
+    expect(
+      keyPresenceProbe.code,
+      keyPresenceProbe.stdout.replaceAll(SECRET_SENTINEL, "[redacted]"),
+    ).toBe(0);
     const keyPresenceReport = asRecord(
       parseCleanJson(keyPresenceProbe),
       "doctor key-presence report",

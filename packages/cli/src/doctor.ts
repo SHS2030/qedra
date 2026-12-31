@@ -48,7 +48,11 @@ function inspectTool(
     process.platform === "win32"
       ? ["/d", "/s", "/c", [command, ...args].join(" ")]
       : [...args];
+  const env = { ...process.env };
+  delete env.OPENAI_API_KEY;
+  delete env.CODEX_API_KEY;
   const result = spawnSync(executable, executableArgs, {
+    env,
     encoding: "utf8",
     timeout: timeoutMs,
     windowsHide: true,
@@ -90,7 +94,7 @@ export async function runDoctor(repositoryRoot: string): Promise<DoctorReport> {
     version: process.version,
     detail: null,
   };
-  const pnpm = inspectTool("pnpm", ["--version"]);
+  const pnpm = inspectTool("pnpm", ["--version"], 12_000);
   const git = inspectTool("git", ["--version"]);
   const docker = inspectTool("docker", ["--version"]);
   const flutter = inspectTool(

@@ -21,6 +21,7 @@
   "include": [
     "apps/evidence-dashboard/**/*.ts",
     "examples/**/*.ts",
+    "education/**/*.ts",
     "packages/**/*.ts",
     "tests/**/*.ts",
     "vitest.config.ts"
