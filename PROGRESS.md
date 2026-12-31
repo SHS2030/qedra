@@ -31,3 +31,7 @@ Comparer les rubriques de README.md et docs/fr/README.fr.md. Poursuivre l’audi
 ## Diagnostics du passeport
 
 🟢 Les tests CLI (4/4), le typage et ESLint passent. Un HTML manquant préserve les vérifications indépendantes. La sortie texte identifie les fichiers invalides. Code 30 conservé. Prochaine action immédiate, contrôler et publier les guides communautaires.
+
+## Communauté et candidature
+
+🟢 Guides communautaires, modèles GitHub et liens locaux vérifiés. Voir docs/oss/application.fr.md pour les critères du formulaire officiel et les preuves manquantes. 🟠 0.1.1-rc.1 est une proposition dans CHANGELOG.md. Aucune soumission ni publication officielle. Prochaine action, valider les TP sur données fictives.
