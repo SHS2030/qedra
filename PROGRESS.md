@@ -6,7 +6,7 @@ Branche `maintenance/ci-recovery` issue de `main` à `eb6df01`. Lire MISSION.md 
 | ------------------ | ---- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Consignes et accès | 🟢   | Préférences dans AGENTS.md, publication vérifiée avec le connecteur GitHub SHS2030 au commit 5fdf9cb                          |
 | CI                 | 🟢   | [Exécution 52866371570](https://github.com/SHS2030/qedra/actions/runs/52866371570) réussie en 50 s avec archivage des preuves |
-| Validation locale  | 🟢   | Validation initiale de 72 tests réussie. Deux nouveaux tests unitaires et un test HTTP ajoutés ensuite                        |
+| Validation locale  | 🟢   | 75 tests réussis dans 14 fichiers, compilation et démo vérifiées en CI                                                        |
 | Preuves            | 🟢   | Démonstration réussie, passeport VERIFIED, empreintes et HTML valides, dépôt propre après exécution                           |
 | Documentation      | 🔵   | README, guides techniques, communauté et TP bilingues. Historique Genesis et mission disponibles en français                  |
 | Maintenance        | 🟠   | GitHub exécute quatre actions v4 sous Node.js 24 malgré leur cible Node.js 20                                                 |
@@ -30,7 +30,7 @@ Utiliser exclusivement le connecteur GitHub personnel SHS2030 pour [SHS2030/qedr
 
 ## Communauté et candidature
 
-🟢 Guides communautaires, modèles GitHub et liens locaux vérifiés. Voir docs/oss/application.fr.md pour les critères du formulaire officiel et les preuves manquantes. 🟠 0.1.1-rc.1 est une proposition dans CHANGELOG.md. Aucune soumission ni publication officielle.
+🟢 Guides communautaires, modèles GitHub et liens locaux vérifiés. Voir docs/oss/application.fr.md pour les critères du formulaire officiel et les preuves manquantes. 🟠 0.2.0-rc.1 est la proposition mineure après ajout du lanceur dans CHANGELOG.md. Aucune soumission ni publication officielle.
 
 ## Archive de preuves
 
@@ -70,6 +70,12 @@ Dans le connecteur GitHub SHS2030, consulter la dernière exécution de maintena
 
 🟢 Exécuter `pnpm demo` puis `pnpm demo:wallet` dans le dépôt. Les services utilisent uniquement 127.0.0.1 et des portefeuilles fictifs en mémoire. Tests d’intégration 5/5, TypeScript strict et ESLint réussis. Vérification séparée des octets du passeport, du nettoyage après conflit de port et de la fermeture sur signal. Tous les services de test ont été arrêtés. Guides anglais et français et exercice facultatif ajoutés. Aucune validation native Flutter revendiquée.
 
+## Bilan du lot fonctionnel
+
+🟢 Commit distant 2be41b615397a5280519893a31f567ce50f03d39, [CI 52872294204](https://github.com/SHS2030/qedra/actions/runs/52872294204) réussie et archive 18291116840 vérifiée sur les 10 références. Exécution locale `pnpm exec vitest run --no-file-parallelism` équivalente au lancement direct du binaire Vitest utilisé ici, 14 fichiers et 75 tests réussis en 44,93 s (63 unitaires, 5 intégration, 3 adversariaux, 4 CLI). La réparation en direct est restée désactivée.
+
+🟢 Le connecteur confirme la propriété du dépôt public par SHS2030, les droits administrateur et la fusion automatique désactivée. Les dossiers FR et EN contiennent quatre références techniques vérifiables. La proposition 0.2.0-rc.1 tient compte de la nouvelle commande. La version affichée reste 0.1.0. Aucun tag, envoi de candidature ou déploiement.
+
 ## Prochaine action exécutable
 
-Utiliser le connecteur SHS2030 avec le filtre event=push pour contrôler la dernière CI et son archive. Vérifier le commit du passeport et les empreintes du lot. Poursuivre les tests locaux indépendants sans Daybreak, sans accès supplémentaire et sans demander de clé. Avant toute diffusion, obtenir les résultats Windows et Flutter lorsqu’ils seront disponibles, puis des retours indépendants documentés. Ne pas fusionner ni publier de version officielle.
+Vérifier la CI du dernier commit documentaire via le connecteur SHS2030 avec event=push. Pour reproduire la validation, utiliser docs/fr/cloud-validation.md puis `node --import tsx education/check-bundle.ts`. Pour un pilote local, suivre education/README.md. Les essais natifs Flutter et Windows restent en attente d’un environnement déjà équipé. L’adoption externe et les résultats pédagogiques ne sont pas établis. Conserver les suspensions d’accès de MISSION.md. Aucune fusion sans autorisation.

@@ -18,6 +18,19 @@ The TypeScript CLI connects a versioned constitution, a Fastify/SQLite fixture, 
 
 The maintainer should confirm responsibility for issue triage, review of invariant changes, dependency updates, vulnerability handling and release approval. Planned uses of Codex include regression tests, review of evidence handling and examples for teaching safe agent supervision.
 
+## Public maintenance record
+
+GitHub repository metadata identifies SHS2030 as the owner of the public, unarchived repository. The account has administrator permissions and automatic merging is disabled. These are verifiable governance facts. Confirm the applicant’s own role and review duties before selecting a maintainer category.
+
+| Contribution                                                                         | How to verify it                                                                                  | What it demonstrates                                             |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Evidence diagnostics](https://github.com/SHS2030/qedra/commit/1651a04)              | Review the missing HTML and changed artifact assertions.                                          | Regression testing of the reviewer workflow                      |
+| [Archive completeness](https://github.com/SHS2030/qedra/actions/runs/52868015734)    | Compare the referenced constitution and generated files with the manifest.                        | Ten independently checked file digests in the downloaded archive |
+| [Offline evidence review](https://github.com/SHS2030/qedra/actions/runs/52871863838) | Run the [advanced lab](../../education/README.md), inspect invalid checks and restore the sample. | A repeatable teaching exercise with no paid model calls          |
+| [Local wallet services](https://github.com/SHS2030/qedra/commit/2be41b6)             | Inspect the HTTP integration test and the loopback-only launcher.                                 | Reproducible before and after behavior using synthetic balances  |
+
+**Proposed use of support.** Use Codex to triage reproducible reports, draft narrowly scoped regression cases and compare patches against the same invariant. Retain human review of every proposed change. Measure time to reproduce, independent replications and accepted fixes against a documented baseline. No impact estimate is available yet.
+
 ## Before applying
 
 The form asks for a first and last name, ChatGPT email, public profile, public repository and primary or core maintainer role. Confirm the role and public visibility of [SHS2030](https://github.com/SHS2030) and the repository. Enter personal details only in the official form and review its terms. Applications are reviewed on a rolling basis.
